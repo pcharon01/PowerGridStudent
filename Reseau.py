@@ -70,15 +70,25 @@ class Reseau:
         return len(noeuds) == len(self.noeuds)
 
     def valider_distribution(self, t: Terrain) -> bool:
-        # TODO
-        return False
+        if self.valider_reseau() == False:
+            return False
+        else :
+            for c in t.get_clients():
+                if c not in self.noeuds.values():
+                    return False
+        return True
 
     def configurer(self, t: Terrain):
         self.noeud_entree, self.noeuds, self.arcs  = self.strat.configurer(t)
 
     def afficher(self) -> None:
-        # TODO
-        pass
+        for ligne in range(len(self.noeuds)):
+            for colonne in range(len(self.noeuds)):
+                if (ligne, colonne) in self.noeuds.values():
+                    print("+", end="")
+                else:
+                    print(" ", end="")
+            print()
 
     def afficher_avec_terrain(self, t: Terrain) -> None:
         for ligne, l in enumerate(t.cases):

@@ -15,32 +15,29 @@ class Terrain:
 
     def charger(self, fichier):
         self.cases.clear()
+
         with open(fichier, "r") as f:
-            ligne_max = 0
             for ligne in f:
-                ligne = list(ligne)[:-1]
-                ligne_cases = []
-                n = 0
+                ligne = ligne[:-1]
+
+                ligne_terrain = list()
+
                 for c in ligne:
-                    n += 1
-                    if c == " ":
-                        ligne_cases.append(Case.OBSTACLE)
+                    if c == "E":
+                        ligne_terrain.append(Case.ENTREE)
                     elif c == "C":
-                        ligne_cases.append(Case.CLIENT)
+                        ligne_terrain.append(Case.CLIENT)
+                    elif c == " ":
+                        ligne_terrain.append(Case.OBSTACLE)
                     elif c == "~":
-                        ligne_cases.append(Case.VIDE)
-                    elif c == "E":
-                        ligne_cases.append(Case.ENTREE)
+                        ligne_terrain.append(Case.VIDE)
                     else:
-                        ligne_cases.append(Case.OBSTACLE)
-                self.cases.append(ligne_cases)
-                if ligne_max < n:
-                    ligne_max = n
-        for i, l in enumerate(self.cases):
-            while len(l) < ligne_max:
-                self.cases[i].append(Case.OBSTACLE)
-        self.largeur = ligne_max
-        self.hauteur = len(self.cases)
+                        print(f"Terrain invalide: '{c}'")
+
+                self.cases.append(ligne_terrain)
+                self.largeur = len(ligne_terrain)
+
+            self.hauteur = len(self.cases)
 
     def __getitem__(self, l):
         return self.cases[l]
@@ -74,4 +71,3 @@ class Terrain:
                 else:
                     print(" ", end="")
             print()
-

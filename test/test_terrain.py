@@ -8,49 +8,51 @@ class TestTerrain(unittest.TestCase):
 
     def test_chargement(self):
         t1 = [
-                [Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, ], 
-                [Case.VIDE, Case.VIDE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, ], 
-                [Case.VIDE, Case.VIDE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.VIDE, Case.VIDE, Case.VIDE, Case.CLIENT, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, ], 
-                [Case.VIDE, Case.VIDE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, ], 
-                [Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.VIDE, Case.VIDE, Case.VIDE, Case.CLIENT, Case.VIDE, Case.VIDE, Case.VIDE, ], 
-                [Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, ], 
-                [Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, ], 
-                [Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.CLIENT, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, ], 
-                [Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, ], 
-                [Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.CLIENT, Case.ENTREE, Case.VIDE, Case.VIDE, Case.VIDE, ]
-            ]
-        
-        t2 = [
-                [Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.VIDE, Case.VIDE, Case.VIDE, ], 
-                [Case.VIDE, Case.VIDE, Case.VIDE, Case.CLIENT, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.VIDE, Case.VIDE, Case.CLIENT, ], 
-                [Case.VIDE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.VIDE, Case.VIDE, Case.VIDE, ], 
-                [Case.VIDE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.VIDE, Case.VIDE, Case.CLIENT, Case.VIDE, Case.VIDE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.VIDE, Case.VIDE, Case.VIDE, ], 
-                [Case.VIDE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.VIDE, Case.VIDE, Case.VIDE, ], 
-                [Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.ENTREE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, ], 
-                [Case.VIDE, Case.VIDE, Case.VIDE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.CLIENT, Case.VIDE, ], 
-                [Case.VIDE, Case.VIDE, Case.VIDE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, ], 
-                [Case.VIDE, Case.VIDE, Case.VIDE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.VIDE, Case.CLIENT, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.VIDE, Case.VIDE, Case.CLIENT, Case.VIDE, ], 
-                [Case.VIDE, Case.VIDE, Case.VIDE, Case.CLIENT, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, ]
-            ]
+            [Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, ],
+            [Case.VIDE, Case.VIDE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, ],
+            [Case.VIDE, Case.VIDE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.VIDE, Case.VIDE, Case.VIDE, Case.CLIENT, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, ],
+            [Case.VIDE, Case.VIDE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, ],
+            [Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.VIDE, Case.VIDE, Case.VIDE, Case.CLIENT, Case.VIDE, Case.VIDE, Case.VIDE, ],
+            [Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, ],
+            [Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, ],
+            [Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.CLIENT, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, ],
+            [Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, ],
+            [Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.ENTREE, Case.VIDE, Case.VIDE, Case.VIDE, ]
+        ]
+
+        t2=[
+            [Case.VIDE,Case.VIDE,Case.VIDE,Case.VIDE,Case.VIDE,Case.VIDE,Case.VIDE,Case.VIDE,Case.VIDE,Case.VIDE,Case.VIDE,Case.VIDE,Case.OBSTACLE,Case.OBSTACLE,Case.OBSTACLE,Case.OBSTACLE,Case.OBSTACLE,Case.OBSTACLE,Case.VIDE,Case.VIDE,Case.VIDE,],
+            [Case.VIDE,Case.VIDE,Case.VIDE,Case.CLIENT,Case.VIDE,Case.VIDE,Case.VIDE,Case.VIDE,Case.VIDE,Case.VIDE,Case.VIDE,Case.VIDE,Case.OBSTACLE,Case.OBSTACLE,Case.OBSTACLE,Case.OBSTACLE,Case.OBSTACLE,Case.OBSTACLE,Case.VIDE,Case.VIDE,Case.CLIENT,],
+            [Case.VIDE,Case.OBSTACLE,Case.OBSTACLE,Case.OBSTACLE,Case.OBSTACLE,Case.OBSTACLE,Case.OBSTACLE,Case.VIDE,Case.VIDE,Case.VIDE,Case.VIDE,Case.VIDE,Case.OBSTACLE,Case.OBSTACLE,Case.OBSTACLE,Case.OBSTACLE,Case.OBSTACLE,Case.OBSTACLE,Case.VIDE,Case.VIDE,Case.VIDE,],
+            [Case.VIDE,Case.OBSTACLE,Case.OBSTACLE,Case.OBSTACLE,Case.OBSTACLE,Case.OBSTACLE,Case.OBSTACLE,Case.VIDE,Case.VIDE,Case.CLIENT,Case.VIDE,Case.VIDE,Case.OBSTACLE,Case.OBSTACLE,Case.OBSTACLE,Case.OBSTACLE,Case.OBSTACLE,Case.OBSTACLE,Case.VIDE,Case.VIDE,Case.VIDE,],
+            [Case.VIDE,Case.OBSTACLE,Case.OBSTACLE,Case.OBSTACLE,Case.OBSTACLE,Case.OBSTACLE,Case.OBSTACLE,Case.VIDE,Case.VIDE,Case.VIDE,Case.VIDE,Case.VIDE,Case.OBSTACLE,Case.OBSTACLE,Case.OBSTACLE,Case.OBSTACLE,Case.OBSTACLE,Case.OBSTACLE,Case.VIDE,Case.VIDE,Case.VIDE,],
+            [Case.VIDE,Case.VIDE,Case.VIDE,Case.VIDE,Case.ENTREE,Case.VIDE,Case.VIDE,Case.VIDE,Case.VIDE,Case.VIDE,Case.VIDE,Case.VIDE,Case.VIDE,Case.VIDE,Case.VIDE,Case.VIDE,Case.VIDE,Case.VIDE,Case.VIDE,Case.VIDE,Case.VIDE,],
+            [Case.VIDE,Case.VIDE,Case.VIDE,Case.OBSTACLE,Case.OBSTACLE,Case.OBSTACLE,Case.VIDE,Case.VIDE,Case.VIDE,Case.VIDE,Case.VIDE,Case.VIDE,Case.VIDE,Case.VIDE,Case.VIDE,Case.VIDE,Case.VIDE,Case.VIDE,Case.VIDE,Case.CLIENT,Case.VIDE,],
+            [Case.VIDE,Case.VIDE,Case.VIDE,Case.OBSTACLE,Case.OBSTACLE,Case.OBSTACLE,Case.VIDE,Case.VIDE,Case.VIDE,Case.VIDE,Case.VIDE,Case.VIDE,Case.OBSTACLE,Case.OBSTACLE,Case.OBSTACLE,Case.OBSTACLE,Case.OBSTACLE,Case.VIDE,Case.VIDE,Case.VIDE,Case.VIDE,],
+            [Case.VIDE,Case.VIDE,Case.VIDE,Case.OBSTACLE,Case.OBSTACLE,Case.OBSTACLE,Case.VIDE,Case.CLIENT,Case.VIDE,Case.VIDE,Case.VIDE,Case.VIDE,Case.OBSTACLE,Case.OBSTACLE,Case.OBSTACLE,Case.OBSTACLE,Case.OBSTACLE,Case.VIDE,Case.VIDE,Case.CLIENT,Case.VIDE,],
+            [Case.VIDE,Case.VIDE,Case.VIDE,Case.CLIENT,Case.VIDE,Case.VIDE,Case.VIDE,Case.VIDE,Case.VIDE,Case.VIDE,Case.VIDE,Case.VIDE,Case.OBSTACLE,Case.OBSTACLE,Case.OBSTACLE,Case.OBSTACLE,Case.OBSTACLE,Case.VIDE,Case.VIDE,Case.VIDE,Case.VIDE,]
+        ]
 
         t = Terrain()
 
         t.charger("terrains/t1.txt")
 
         self.assertNotEqual(len(t.cases), 0)
+        self.assertEqual(t.largeur, 21)
+        self.assertEqual(t.hauteur, 10)
 
-        for l in range(10):
-            for c in range(10):
+        for l in range(t.hauteur):
+            for c in range(t.largeur):
                 self.assertEqual(t.cases[l][c], t1[l][c])
-
-        t = Terrain()
 
         t.charger("terrains/t2.txt")
 
         self.assertNotEqual(len(t.cases), 0)
+        self.assertEqual(t.largeur, 21)
+        self.assertEqual(t.hauteur, 10)
 
-        for l in range(10):
-            for c in range(10):
+        for l in range(t.hauteur):
+            for c in range(t.largeur):
                 self.assertEqual(t.cases[l][c], t2[l][c])
 
     def test_get_entree(self):
@@ -76,4 +78,3 @@ class TestTerrain(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(testRunner=xmlrunner.XMLTestRunner(output="test-reports"))
-

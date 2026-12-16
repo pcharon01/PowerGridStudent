@@ -7,8 +7,51 @@ from Terrain import Terrain, Case
 class TestTerrain(unittest.TestCase):
 
     def test_chargement(self):
-        # TODO
-        self.fail()
+        t1 = [
+                [Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, ], 
+                [Case.VIDE, Case.VIDE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, ], 
+                [Case.VIDE, Case.VIDE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.VIDE, Case.VIDE, Case.VIDE, Case.CLIENT, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, ], 
+                [Case.VIDE, Case.VIDE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, ], 
+                [Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.VIDE, Case.VIDE, Case.VIDE, Case.CLIENT, Case.VIDE, Case.VIDE, Case.VIDE, ], 
+                [Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, ], 
+                [Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, ], 
+                [Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.CLIENT, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, ], 
+                [Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, ], 
+                [Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.CLIENT, Case.ENTREE, Case.VIDE, Case.VIDE, Case.VIDE, ]
+            ]
+        
+        t2 = [
+                [Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.VIDE, Case.VIDE, Case.VIDE, ], 
+                [Case.VIDE, Case.VIDE, Case.VIDE, Case.CLIENT, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.VIDE, Case.VIDE, Case.CLIENT, ], 
+                [Case.VIDE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.VIDE, Case.VIDE, Case.VIDE, ], 
+                [Case.VIDE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.VIDE, Case.VIDE, Case.CLIENT, Case.VIDE, Case.VIDE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.VIDE, Case.VIDE, Case.VIDE, ], 
+                [Case.VIDE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.VIDE, Case.VIDE, Case.VIDE, ], 
+                [Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.ENTREE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, ], 
+                [Case.VIDE, Case.VIDE, Case.VIDE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.CLIENT, Case.VIDE, ], 
+                [Case.VIDE, Case.VIDE, Case.VIDE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, ], 
+                [Case.VIDE, Case.VIDE, Case.VIDE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.VIDE, Case.CLIENT, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.VIDE, Case.VIDE, Case.CLIENT, Case.VIDE, ], 
+                [Case.VIDE, Case.VIDE, Case.VIDE, Case.CLIENT, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.OBSTACLE, Case.VIDE, Case.VIDE, Case.VIDE, Case.VIDE, ]
+            ]
+
+        t = Terrain()
+
+        t.charger("terrains/t1.txt")
+
+        self.assertNotEqual(len(t.cases), 0)
+
+        for l in range(10):
+            for c in range(10):
+                self.assertEqual(t.cases[l][c], t1[l][c])
+
+        t = Terrain()
+
+        t.charger("terrains/t2.txt")
+
+        self.assertNotEqual(len(t.cases), 0)
+
+        for l in range(10):
+            for c in range(10):
+                self.assertEqual(t.cases[l][c], t2[l][c])
 
     def test_get_entree(self):
         t = Terrain()

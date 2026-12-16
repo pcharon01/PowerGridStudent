@@ -19,6 +19,7 @@ if __name__ == "__main__":
         print("Configuration valide simple trouvée")
         print("Cout : {}M€".format(reseau.calculer_cout(terrain)))
         reseau.afficher_avec_terrain(terrain)
+        reseau.afficher()
     else:
         print("Pas de configuration valide trouvée.")
 

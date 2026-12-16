@@ -82,12 +82,13 @@ class Reseau:
         self.noeud_entree, self.noeuds, self.arcs  = self.strat.configurer(t)
 
     def afficher(self) -> None:
-        for ligne in range(len(self.noeuds)):
-            for colonne in range(len(self.noeuds)):
+        print(max(self.noeuds.values()))
+        for ligne in range(max(self.noeuds.values())[0] + 3):
+            for colonne in range(max(self.noeuds.values())[1] + 3):
                 if (ligne, colonne) in self.noeuds.values():
                     print("+", end="")
                 else:
-                    print(" ", end="")
+                    print(".", end="")
             print()
 
     def afficher_avec_terrain(self, t: Terrain) -> None:

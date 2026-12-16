@@ -67,12 +67,21 @@ class TestTerrain(unittest.TestCase):
     def test_accesseur(self):
         t = Terrain()
         t.cases = [
-                [Case.ENTREE, Case.VIDE, Case.VIDE],
+                [Case.ENTREE, Case.VIDE, Case.OBSTACLE],
                 [Case.CLIENT, Case.CLIENT, Case.CLIENT],
         ]
         self.assertEqual(t[0][0], Case.ENTREE)
         self.assertEqual(t[0][1], Case.VIDE)
         self.assertEqual(t[1][2], Case.CLIENT)
+        self.assertEqual(t[0][2], Case.OBSTACLE)
+
+    def test_afficher(self):
+        t = Terrain()
+        t.cases = [
+                [Case.ENTREE, Case.VIDE, Case.OBSTACLE ],
+                [Case.CLIENT, Case.CLIENT, Case.CLIENT],
+        ]
+        t.afficher()
 
 if __name__ == "__main__":
     unittest.main(testRunner=xmlrunner.XMLTestRunner(output="test-reports"))

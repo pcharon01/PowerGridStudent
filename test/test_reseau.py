@@ -179,6 +179,99 @@ class TestReseau(unittest.TestCase):
         ]
 
         self.assertFalse(r.valider_distribution(t))
+    def test_afficher(self):
+        r = Reseau()
+        r.noeuds[0] = (0, 0)
+        r.noeud_entree = 0
+
+        r.noeuds[1] = (1, 0)
+        r.arcs.append((0, 1))
+
+        r.noeuds[2] = (0, 1)
+        r.arcs.append((0, 2))
+
+        r.noeuds[3] = (0, 2)
+        r.arcs.append((2, 3))
+
+        r.noeuds[4] = (1, 2)
+        r.arcs.append((3, 4))
+
+        r.afficher()
+
+    def test_afficher_avec_terrain(self):
+        r = Reseau()
+        r.noeuds[0] = (0, 0)
+        r.noeud_entree = 0
+
+        r.noeuds[1] = (1, 0)
+        r.arcs.append((0, 1))
+
+        r.noeuds[2] = (0, 1)
+        r.arcs.append((0, 2))
+
+        r.noeuds[3] = (0, 2)
+        r.arcs.append((2, 3))
+
+        r.noeuds[4] = (1, 2)
+        r.arcs.append((3, 4))
+
+        t = Terrain()
+        t.cases = [
+                [Case.ENTREE, Case.OBSTACLE, Case.VIDE],
+                [Case.CLIENT, Case.VIDE, Case.CLIENT],
+        ]
+
+        r.afficher_avec_terrain(t)
+
+    def test_calculer_cout(self):
+        r = Reseau()
+        r.noeuds[0] = (0, 0)
+        r.noeud_entree = 0
+
+        r.noeuds[1] = (1, 0)
+        r.arcs.append((0, 1))
+
+        r.noeuds[2] = (0, 1)
+        r.arcs.append((0, 2))
+
+        r.noeuds[3] = (0, 2)
+        r.arcs.append((2, 3))
+
+        r.noeuds[4] = (1, 2)
+        r.arcs.append((3, 4))
+
+        t = Terrain()
+        t.cases = [
+                [Case.ENTREE, Case.VIDE, Case.VIDE],
+                [Case.CLIENT, Case.VIDE, Case.CLIENT],
+        ]
+
+        self.assertEqual(r.calculer_cout(t), 11.0)
+
+    def test_calculer_cout_avec_obstacle(self):
+            r = Reseau()
+            r.noeuds[0] = (0, 0)
+            r.noeud_entree = 0
+    
+            r.noeuds[1] = (1, 0)
+            r.arcs.append((0, 1))
+    
+            r.noeuds[2] = (0, 1)
+            r.arcs.append((0, 2))
+    
+            r.noeuds[3] = (0, 2)
+            r.arcs.append((2, 3))
+    
+            r.noeuds[4] = (1, 2)
+            r.arcs.append((3, 4))
+    
+            t = Terrain()
+            t.cases = [
+                    [Case.ENTREE, Case.OBSTACLE, Case.VIDE],
+                    [Case.CLIENT, Case.VIDE, Case.CLIENT],
+            ]
+    
+            self.assertEqual(r.calculer_cout(t), 12.0)
 
 if __name__ == "__main__":
     unittest.main(testRunner=xmlrunner.XMLTestRunner(output="test-reports"))
